@@ -2,7 +2,7 @@
  * ==========================================================================
  * APLICACIÓN PRINCIPAL (AplicacionPrincipal.js)
  * Orquestador modular del sitio web "Mis 50 Años Idolina".
- * Valida el GUID de Firestore antes de permitir el acceso a la invitación.
+ * Valida el GUID de Firestore y gestiona el spinner de carga vaquero.
  * ==========================================================================
  */
 
@@ -33,16 +33,22 @@ class Aplicacion {
     }
 
     /**
-     * Inicializa la aplicación completa con validación de GUID
+     * Inicializa la aplicación completa con validación de GUID y spinner
      */
     async iniciar() {
-        console.log('🤠 Verificando enlace de invitación...');
+        console.log('🤠 Verificando enlace de invitación en Firestore...');
+
+        // Renderizar iconos iniciales (para el spinner)
+        if (window.lucide) {
+            window.lucide.createIcons();
+        }
 
         const idInvitado = ServicioInvitados.obtenerIdInvitadoDesdeUrl();
         const datosInvitado = await ServicioInvitados.obtenerDatosInvitado(idInvitado);
 
         // Si NO viene el GUID en la URL o NO existe en Firestore:
         if (!datosInvitado) {
+            this.ocultarPantallaCarga();
             this.mostrarPantallaErrorVaquera();
             return;
         }
@@ -66,7 +72,22 @@ class Aplicacion {
             window.lucide.createIcons();
         }
 
+        // Ocultar pantalla de carga suavemente
+        this.ocultarPantallaCarga();
         console.log('✅ Todos los componentes cargados exitosamente.');
+    }
+
+    /**
+     * Oculta el spinner de carga con transición suave
+     */
+    ocultarPantallaCarga() {
+        const elementoCarga = document.getElementById('pantallaCarga');
+        if (elementoCarga) {
+            elementoCarga.classList.add('oculto');
+            setTimeout(() => {
+                elementoCarga.remove();
+            }, 600);
+        }
     }
 
     /**

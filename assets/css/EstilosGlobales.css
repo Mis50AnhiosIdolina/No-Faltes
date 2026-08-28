@@ -327,3 +327,81 @@ h1, h2, h3, h4, h5, h6 {
     justify-content: center;
 }
 
+/* ==========================================================================
+   Pantalla de Carga / Spinner Vaquero
+   ========================================================================== */
+.pantalla-carga-vaquera {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background: linear-gradient(145deg, #2A1810 0%, #150A05 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+.pantalla-carga-vaquera.oculto {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.carga-contenido {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 2rem;
+}
+
+.spinner-vaquero-anillo {
+    position: relative;
+    width: 75px;
+    height: 75px;
+    border: 3.5px solid rgba(212, 175, 55, 0.2);
+    border-top: 3.5px solid var(--color-dorado-brillante);
+    border-right: 3.5px solid var(--color-dorado);
+    border-radius: 50%;
+    animation: rotarSpinner 1s linear infinite;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 25px rgba(212, 175, 55, 0.25);
+}
+
+.icono-carga-centro {
+    position: absolute;
+    color: var(--color-dorado-brillante);
+    width: 26px;
+    height: 26px;
+    animation: contraRotar 1s linear infinite;
+}
+
+@keyframes rotarSpinner {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes contraRotar {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(-360deg); }
+}
+
+.carga-titulo-vaquero {
+    font-family: var(--fuente-vaquera);
+    font-size: 1.2rem;
+    color: var(--color-dorado-brillante);
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+}
+
+.carga-subtitulo-cursivo {
+    font-family: var(--fuente-cursiva);
+    font-size: 2.2rem;
+    color: var(--color-pergamino);
+    margin-top: -0.5rem;
+}
+
+
