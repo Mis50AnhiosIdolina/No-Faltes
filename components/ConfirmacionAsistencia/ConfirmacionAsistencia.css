@@ -1,0 +1,131 @@
+/* ==========================================================================
+   COMPONENTE: ConfirmacionAsistencia (ConfirmacionAsistencia.css)
+   ========================================================================== */
+
+.seccion-confirmacion {
+    background: #FFFDF9;
+}
+
+.confirmacion-subtexto {
+    color: var(--color-texto-suave);
+    font-size: 0.95rem;
+    max-width: 600px;
+    margin: 0.5rem auto 3rem auto;
+}
+
+.confirmacion-tarjeta {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 3rem 2.5rem;
+    text-align: left;
+}
+
+.confirmacion-formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.campo-grupo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.campo-grupo-doble {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+}
+
+.campo-etiqueta {
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--color-madera-oscura);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.campo-etiqueta svg {
+    color: var(--color-terracota);
+    width: 16px;
+    height: 16px;
+}
+
+.campo-entrada {
+    width: 100%;
+    padding: 0.85rem 1.25rem;
+    border-radius: 12px;
+    border: 1.5px solid var(--color-pergamino-borde);
+    background: #FAF7F2;
+    font-family: var(--fuente-cuerpo);
+    font-size: 0.95rem;
+    color: var(--color-texto-oscuro);
+    transition: all 0.3s ease;
+}
+
+.campo-entrada:focus {
+    outline: none;
+    border-color: var(--color-dorado);
+    background: #FFFFFF;
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.25);
+}
+
+.campo-textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+.opciones-asistencia {
+    display: flex;
+    gap: 1rem;
+    height: 48px;
+    align-items: center;
+}
+
+.opcion-radio-label {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--color-texto-oscuro);
+    cursor: pointer;
+}
+
+.opcion-radio-label input[type="radio"] {
+    accent-color: var(--color-terracota);
+    width: 16px;
+    height: 16px;
+}
+
+.confirmacion-accion {
+    margin-top: 1rem;
+    display: flex;
+    justify-content: center;
+}
+
+.boton-confirmar-whatsapp {
+    width: 100%;
+    max-width: 420px;
+    padding: 1.1rem 2rem;
+    font-size: 1rem;
+}
+
+@media (max-width: 650px) {
+    .confirmacion-tarjeta {
+        padding: 2rem 1.25rem;
+    }
+    .campo-grupo-doble {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+    }
+    .opciones-asistencia {
+        flex-direction: column;
+        align-items: flex-start;
+        height: auto;
+        gap: 0.6rem;
+    }
+}

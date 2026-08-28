@@ -1,0 +1,247 @@
+/* ==========================================================================
+   ESTILOS GLOBALES - MIS 50 AÑOS IDOLINA (TEMÁTICA VAQUERA / WESTERN CHIC)
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Montserrat:wght@300;400;500;600;700&family=Rye&family=Pinyon+Script&display=swap');
+
+:root {
+    /* Paleta de Colores Vaqueros y Cuero */
+    --color-madera-oscura: #2a1810;
+    --color-madera-media: #4a2810;
+    --color-cuero: #8B4513;
+    --color-cuero-claro: #A0522D;
+    --color-terracota: #C85A17;
+    --color-dorado: #D4AF37;
+    --color-dorado-brillante: #F6C85F;
+    --color-dorado-sombra: #997A15;
+    --color-crema: #FFF9F0;
+    --color-pergamino: #F5EBE1;
+    --color-pergamino-borde: #E2D3C1;
+    --color-texto-oscuro: #3A2618;
+    --color-texto-suave: #6E533F;
+    --color-blanco: #FFFFFF;
+
+    /* Tipografías */
+    --fuente-vaquera: 'Rye', serif;
+    --fuente-elegante: 'Playfair Display', serif;
+    --fuente-cursiva: 'Pinyon Script', cursive;
+    --fuente-cuerpo: 'Montserrat', sans-serif;
+
+    /* Sombras y Efectos */
+    --sombra-suave: 0 4px 20px rgba(58, 38, 24, 0.08);
+    --sombra-media: 0 8px 30px rgba(58, 38, 24, 0.15);
+    --sombra-intensa: 0 15px 40px rgba(42, 24, 16, 0.25);
+    --sombra-dorada: 0 0 25px rgba(212, 175, 55, 0.4);
+    
+    /* Bordes y Radios */
+    --radio-tarjeta: 20px;
+    --radio-boton: 50px;
+    --borde-cuero: 2px dashed var(--color-dorado);
+    --borde-elegante: 1px solid var(--color-pergamino-borde);
+}
+
+/* Reset y Base */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    font-family: var(--fuente-cuerpo);
+    background-color: var(--color-crema);
+    color: var(--color-texto-oscuro);
+    line-height: 1.6;
+    overflow-x: hidden;
+    background-image: 
+        radial-gradient(rgba(212, 175, 55, 0.04) 1px, transparent 0),
+        linear-gradient(to bottom, #FFFDF9, #F5EBE1);
+    background-size: 24px 24px, 100% 100%;
+}
+
+/* Contenedor Principal */
+.contenedor-principal {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 1.25rem;
+}
+
+/* Tipografía Compartida */
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--fuente-elegante);
+    color: var(--color-madera-oscura);
+    font-weight: 700;
+}
+
+.titulo-vaquero {
+    font-family: var(--fuente-vaquera);
+    letter-spacing: 1px;
+    color: var(--color-madera-media);
+    text-transform: uppercase;
+}
+
+.subtitulo-cursivo {
+    font-family: var(--fuente-cursiva);
+    font-size: 2.5rem;
+    color: var(--color-terracota);
+    font-weight: normal;
+    line-height: 1.2;
+}
+
+/* Tarjetas y Contenedores */
+.tarjeta-vaquera {
+    background: var(--color-blanco);
+    border-radius: var(--radio-tarjeta);
+    padding: 2.5rem 1.75rem;
+    border: 1px solid var(--color-pergamino-borde);
+    box-shadow: var(--sombra-media);
+    position: relative;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.tarjeta-vaquera:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--sombra-intensa);
+}
+
+.tarjeta-vaquera::after {
+    content: '';
+    position: absolute;
+    top: 6px;
+    left: 6px;
+    right: 6px;
+    bottom: 6px;
+    border: 1px dashed rgba(212, 175, 55, 0.4);
+    border-radius: calc(var(--radio-tarjeta) - 4px);
+    pointer-events: none;
+}
+
+/* Botones con estilo Vaquero Elegante */
+.boton-vaquero-dorado {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    background: linear-gradient(135deg, var(--color-dorado-brillante), var(--color-dorado), var(--color-cuero-claro));
+    color: var(--color-madera-oscura);
+    font-family: var(--fuente-cuerpo);
+    font-weight: 700;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    padding: 0.9rem 2rem;
+    border-radius: var(--radio-boton);
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(184, 134, 11, 0.35);
+    text-decoration: none;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.boton-vaquero-dorado:hover {
+    transform: scale(1.04) translateY(-2px);
+    box-shadow: 0 10px 25px rgba(184, 134, 11, 0.5);
+    color: #1a0f0a;
+}
+
+.boton-vaquero-cuero {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    background: linear-gradient(135deg, var(--color-madera-media), var(--color-cuero));
+    color: var(--color-dorado-brillante);
+    font-family: var(--fuente-cuerpo);
+    font-weight: 700;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    padding: 0.9rem 2rem;
+    border-radius: var(--radio-boton);
+    border: 1px solid var(--color-dorado);
+    cursor: pointer;
+    box-shadow: var(--sombra-media);
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.boton-vaquero-cuero:hover {
+    background: linear-gradient(135deg, var(--color-cuero), var(--color-terracota));
+    transform: scale(1.04) translateY(-2px);
+    box-shadow: 0 10px 25px rgba(92, 40, 16, 0.4);
+}
+
+/* Divisores Temáticos */
+.divisor-vaquero {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.25rem;
+    margin: 1.5rem auto;
+    max-width: 320px;
+}
+
+.divisor-vaquero .linea {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--color-dorado), transparent);
+}
+
+.divisor-vaquero .icono {
+    color: var(--color-dorado);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.2rem;
+}
+
+/* Animaciones y Clases de Utilidad */
+.centrado-texto {
+    text-align: center;
+}
+
+.seccion-espaciado {
+    padding: 4.5rem 0;
+}
+
+@keyframes flotar {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+}
+
+@keyframes pulsoDorado {
+    0%, 100% { box-shadow: 0 0 15px rgba(212, 175, 55, 0.3); }
+    50% { box-shadow: 0 0 30px rgba(246, 200, 95, 0.7); }
+}
+
+.animacion-flotar {
+    animation: flotar 4s ease-in-out infinite;
+}
+
+.animacion-pulso-dorado {
+    animation: pulsoDorado 2.5s infinite;
+}
+
+/* Partícula de estrella/destello */
+.particula-estrella {
+    position: absolute;
+    pointer-events: none;
+    z-index: 999;
+    animation: desaparecerArriba 1.8s ease-out forwards;
+}
+
+@keyframes desaparecerArriba {
+    0% {
+        opacity: 1;
+        transform: translateY(0) scale(1) rotate(0deg);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-80px) scale(1.6) rotate(180deg);
+    }
+}

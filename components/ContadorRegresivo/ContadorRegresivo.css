@@ -1,0 +1,103 @@
+/* ==========================================================================
+   COMPONENTE: ContadorRegresivo (ContadorRegresivo.css)
+   ========================================================================== */
+
+.seccion-contador-fondo {
+    background: linear-gradient(180deg, #2E1B11 0%, #1A0E08 100%);
+    color: var(--color-crema);
+    position: relative;
+    overflow: hidden;
+}
+
+.seccion-contador-fondo h2.subtitulo-cursivo {
+    color: var(--color-dorado-brillante);
+}
+
+.seccion-contador-fondo p.titulo-vaquero {
+    color: var(--color-crema);
+}
+
+.contador-descripcion {
+    color: var(--color-pergamino);
+    font-size: 0.95rem;
+    margin-top: 0.5rem;
+    margin-bottom: 3rem;
+    opacity: 0.9;
+}
+
+/* Cuadrícula de Cajas */
+.contador-cuadricula {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    max-width: 780px;
+    margin: 0 auto 3rem auto;
+}
+
+.contador-caja {
+    background: linear-gradient(145deg, #3D2214, #27140B);
+    border-radius: 20px;
+    padding: 1.5rem 1rem;
+    border: 1.5px solid var(--color-dorado);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6), inset 0 0 15px rgba(212, 175, 55, 0.15);
+    position: relative;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.contador-caja:hover {
+    transform: translateY(-5px);
+    border-color: var(--color-dorado-brillante);
+}
+
+.contador-caja-interior {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.contador-numero {
+    font-family: var(--fuente-vaquera);
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    color: var(--color-dorado-brillante);
+    line-height: 1.1;
+    text-shadow: 0 2px 10px rgba(246, 200, 95, 0.4);
+}
+
+.contador-etiqueta {
+    font-family: var(--fuente-cuerpo);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--color-pergamino);
+    margin-top: 0.5rem;
+    text-transform: uppercase;
+}
+
+.caja-segundos {
+    border-color: var(--color-terracota);
+}
+
+.contador-nota-final {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--color-dorado-brillante);
+    font-family: var(--fuente-cuerpo);
+    font-size: 0.95rem;
+    font-weight: 500;
+    padding: 0.5rem 1.5rem;
+    border-radius: 30px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+@media (max-width: 650px) {
+    .contador-cuadricula {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+    }
+    .contador-caja {
+        padding: 1.25rem 0.75rem;
+    }
+}

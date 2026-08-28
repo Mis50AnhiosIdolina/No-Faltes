@@ -1,0 +1,316 @@
+/* ==========================================================================
+   COMPONENTE: PaseInvitado (PaseInvitado.css) - DISEÑO BICOLOR
+   ========================================================================== */
+
+.seccion-pase-invitado {
+    background: linear-gradient(to bottom, #FFFDF9, #F5EAE0);
+}
+
+.pase-instruccion {
+    color: var(--color-texto-suave);
+    font-size: 0.95rem;
+    margin-top: 0.5rem;
+    margin-bottom: 2.5rem;
+}
+
+/* Contenedor Principal del Boleto Bicolor */
+.boleto-vaquero-tarjeta {
+    max-width: 860px;
+    margin: 0 auto;
+    background: #FFFDF9;
+    border-radius: 24px;
+    box-shadow: 0 15px 40px rgba(58, 38, 24, 0.15), 0 0 0 1px #E2D3C1;
+    display: flex;
+    position: relative;
+    overflow: hidden;
+    border: 2px solid var(--color-dorado);
+}
+
+.boleto-vaquero-decoracion-borde {
+    position: absolute;
+    inset: 8px;
+    border: 1px dashed rgba(184, 134, 11, 0.35);
+    border-radius: 18px;
+    pointer-events: none;
+    z-index: 3;
+}
+
+/* =========================================
+   1. CUERPO IZQUIERDO (Tono Crema Cálido)
+   ========================================= */
+.boleto-cuerpo {
+    flex: 1.6;
+    padding: 2.5rem 2.2rem;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: #FFFDF9;
+    position: relative;
+    z-index: 1;
+}
+
+.boleto-cabecera {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.25rem;
+}
+
+.boleto-sello-rancho {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(200, 90, 23, 0.1);
+    color: var(--color-terracota);
+    font-weight: 700;
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    padding: 0.35rem 0.9rem;
+    border-radius: 20px;
+    border: 1px solid rgba(200, 90, 23, 0.25);
+}
+
+.boleto-logo-cumple {
+    text-align: right;
+}
+
+.boleto-50 {
+    font-family: var(--fuente-vaquera);
+    font-size: 1.8rem;
+    color: var(--color-dorado-brillante);
+    -webkit-text-stroke: 1px var(--color-cuero);
+    line-height: 1;
+    margin-right: 0.25rem;
+}
+
+.boleto-nombre {
+    font-family: var(--fuente-vaquera);
+    font-size: 1.1rem;
+    color: var(--color-madera-oscura);
+    letter-spacing: 2px;
+}
+
+.boleto-divisor-interno {
+    height: 1px;
+    background: linear-gradient(90deg, var(--color-dorado), var(--color-pergamino-borde), transparent);
+    margin-bottom: 1.5rem;
+}
+
+.boleto-saludo {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 600;
+    color: var(--color-texto-suave);
+    margin-bottom: 0.4rem;
+}
+
+.boleto-nombre-invitado {
+    font-family: var(--fuente-elegante);
+    font-size: clamp(1.3rem, 2.5vw, 1.9rem);
+    color: var(--color-madera-oscura);
+    font-weight: 700;
+    margin-bottom: 1.25rem;
+    letter-spacing: 0.5px;
+    line-height: 1.2;
+}
+
+.boleto-pases-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.25rem;
+    background: linear-gradient(135deg, #FAF2E8, #F3E5D4);
+    padding: 0.8rem 1.4rem;
+    border-radius: 16px;
+    border: 1px solid var(--color-dorado);
+    margin-bottom: 1.25rem;
+    box-shadow: 0 4px 12px rgba(212, 175, 55, 0.12);
+}
+
+.boleto-pases-cifra {
+    font-family: var(--fuente-vaquera);
+    font-size: 2.2rem;
+    color: var(--color-terracota);
+    line-height: 1;
+}
+
+.boleto-pases-etiqueta {
+    display: flex;
+    flex-direction: column;
+}
+
+.pases-texto-grande {
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 1.5px;
+    color: var(--color-madera-oscura);
+}
+
+.pases-texto-sub {
+    font-size: 0.75rem;
+    color: var(--color-texto-suave);
+    font-weight: 600;
+}
+
+.boleto-mensaje-personal {
+    font-style: italic;
+    font-size: 0.95rem;
+    color: var(--color-cuero);
+    line-height: 1.5;
+}
+
+/* =========================================
+   2. LÍNEA DESPRENDIBLE (Muescas y Puntos)
+   ========================================= */
+.boleto-linea-desprendible {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    width: 20px;
+    background: transparent;
+    z-index: 5;
+}
+
+.linea-puntos {
+    width: 2px;
+    height: 100%;
+    border-left: 2px dashed #D4AF37;
+    margin: 25px 0;
+}
+
+.boleto-muesca {
+    width: 32px;
+    height: 32px;
+    background-color: #F5EAE0;
+    border-radius: 50%;
+    position: absolute;
+    z-index: 10;
+    border: 2px solid var(--color-dorado);
+}
+
+.boleto-muesca.superior {
+    top: -16px;
+    box-shadow: inset 0 -3px 5px rgba(0,0,0,0.12);
+}
+
+.boleto-muesca.inferior {
+    bottom: -16px;
+    box-shadow: inset 0 3px 5px rgba(0,0,0,0.12);
+}
+
+/* =========================================
+   3. TALÓN DERECHO (Tono Cuero Oscuro & Oro)
+   ========================================= */
+.boleto-talon {
+    flex: 1;
+    background: linear-gradient(145deg, #2E1B11 0%, #472614 60%, #22120A 100%);
+    color: var(--color-crema);
+    padding: 2.5rem 1.75rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+    border-left: 1px solid rgba(212, 175, 55, 0.3);
+}
+
+.boleto-talon-encabezado {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    font-weight: 700;
+    color: var(--color-dorado-brillante);
+    text-transform: uppercase;
+}
+
+.boleto-talon-emblema {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+    margin: 1.25rem 0;
+}
+
+.talon-icono-corona {
+    color: var(--color-dorado-brillante);
+    margin-bottom: 0.25rem;
+}
+
+.talon-texto-50 {
+    font-family: var(--fuente-vaquera);
+    font-size: 1.6rem;
+    color: var(--color-dorado-brillante);
+    letter-spacing: 2px;
+    line-height: 1;
+    text-shadow: 0 2px 10px rgba(246, 200, 95, 0.4);
+}
+
+.talon-texto-fecha {
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    color: var(--color-pergamino);
+    font-weight: 600;
+}
+
+.boleto-talon-hora {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: rgba(212, 175, 55, 0.15);
+    border: 1px solid rgba(212, 175, 55, 0.4);
+    color: var(--color-dorado-brillante);
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.3rem 0.9rem;
+    border-radius: 15px;
+    margin-bottom: 1.25rem;
+}
+
+.boton-talon {
+    width: 100%;
+    padding: 0.75rem 1.25rem;
+    font-size: 0.85rem;
+}
+
+/* =========================================
+   RESPONSIVIDAD MÓVIL
+   ========================================= */
+@media (max-width: 768px) {
+    .boleto-vaquero-tarjeta {
+        flex-direction: column;
+    }
+    .boleto-cuerpo {
+        padding: 2rem 1.5rem;
+    }
+    .boleto-linea-desprendible {
+        width: 100%;
+        height: 20px;
+        flex-direction: row;
+    }
+    .linea-puntos {
+        width: 100%;
+        height: 2px;
+        border-left: none;
+        border-top: 2px dashed #D4AF37;
+        margin: 0 25px;
+    }
+    .boleto-muesca.superior {
+        top: 0;
+        left: -16px;
+    }
+    .boleto-muesca.inferior {
+        bottom: 0;
+        right: -16px;
+        left: auto;
+    }
+    .boleto-talon {
+        padding: 2rem 1.5rem;
+    }
+}

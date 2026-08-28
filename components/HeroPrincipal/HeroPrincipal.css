@@ -1,0 +1,164 @@
+/* ==========================================================================
+   COMPONENTE: HeroPrincipal (HeroPrincipal.css)
+   ========================================================================== */
+
+.heroprincipal-seccion {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6rem 1.5rem 4rem 1.5rem;
+    overflow: hidden;
+    background-color: var(--color-madera-oscura);
+    background-image: 
+        radial-gradient(ellipse at center, rgba(139, 69, 19, 0.4) 0%, rgba(20, 10, 6, 0.95) 100%),
+        url('https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=1920&q=80');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    color: var(--color-blanco);
+}
+
+.heroprincipal-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, 
+        rgba(26, 15, 10, 0.7) 0%, 
+        rgba(42, 24, 16, 0.85) 60%, 
+        rgba(26, 15, 10, 0.95) 100%
+    );
+    backdrop-filter: blur(2px);
+    z-index: 1;
+}
+
+.heroprincipal-contenido {
+    position: relative;
+    z-index: 2;
+    max-width: 850px;
+}
+
+.heroprincipal-emblema {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: rgba(212, 175, 55, 0.15);
+    border: 1px solid var(--color-dorado-brillante);
+    padding: 0.4rem 1.5rem;
+    border-radius: 30px;
+    margin-bottom: 1.25rem;
+    backdrop-filter: blur(8px);
+}
+
+.heroprincipal-insignia {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: var(--color-dorado-brillante);
+    text-transform: uppercase;
+}
+
+.heroprincipal-icono-adorno {
+    color: var(--color-dorado);
+    font-size: 0.8rem;
+}
+
+.heroprincipal-prefacio {
+    font-size: 2.2rem;
+    color: var(--color-dorado-brillante);
+    margin-bottom: 0.5rem;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+.heroprincipal-bloque-titulo {
+    margin-bottom: 1rem;
+}
+
+.heroprincipal-subtitulo-anos {
+    font-family: var(--fuente-vaquera);
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    letter-spacing: 4px;
+    color: var(--color-dorado-brillante);
+    text-shadow: 0 4px 15px rgba(0, 0, 0, 0.8), 0 0 20px rgba(212, 175, 55, 0.4);
+    margin-bottom: 0.25rem;
+}
+
+.heroprincipal-nombre-homenajeada {
+    font-family: var(--fuente-vaquera);
+    font-size: clamp(3.5rem, 9vw, 6.5rem);
+    line-height: 1;
+    color: #FFF9F0;
+    text-transform: uppercase;
+    letter-spacing: 6px;
+    text-shadow: 
+        0 4px 0 #8B4513,
+        0 8px 15px rgba(0, 0, 0, 0.9),
+        0 0 35px rgba(246, 200, 95, 0.5);
+}
+
+.heroprincipal-apellidos {
+    font-family: var(--fuente-elegante);
+    font-size: clamp(1.2rem, 3vw, 1.8rem);
+    letter-spacing: 3px;
+    font-style: italic;
+    color: var(--color-pergamino);
+    margin-top: 0.5rem;
+    opacity: 0.95;
+}
+
+.heroprincipal-fecha-caja {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: rgba(42, 24, 16, 0.75);
+    border: 1px solid rgba(212, 175, 55, 0.5);
+    border-radius: 40px;
+    padding: 0.75rem 2rem;
+    margin: 1.5rem auto 2.5rem auto;
+    backdrop-filter: blur(10px);
+}
+
+.heroprincipal-icono-fecha {
+    color: var(--color-dorado-brillante);
+    width: 20px;
+    height: 20px;
+}
+
+.heroprincipal-texto-fecha {
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: var(--color-crema);
+}
+
+.heroprincipal-accion {
+    margin-bottom: 2rem;
+}
+
+.heroprincipal-flecha-abajo {
+    margin-top: 2rem;
+}
+
+.heroprincipal-flecha-abajo a {
+    color: var(--color-dorado-brillante);
+    display: inline-block;
+    transition: transform 0.3s ease;
+    animation: flotar 2s infinite ease-in-out;
+}
+
+.heroprincipal-flecha-abajo a:hover {
+    transform: scale(1.2);
+}
+
+@media (max-width: 768px) {
+    .heroprincipal-seccion {
+        padding: 5rem 1rem 3rem 1rem;
+    }
+    .heroprincipal-fecha-caja {
+        padding: 0.6rem 1.25rem;
+        font-size: 0.85rem;
+    }
+    .heroprincipal-prefacio {
+        font-size: 1.8rem;
+    }
+}

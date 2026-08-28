@@ -1,0 +1,24 @@
+<div class="reproductor-flotante" id="reproductorMusicaContenedor">
+    <div class="reproductor-disco" id="reproductorBotonToggle" title="Reproducir / Pausar Música">
+        <div class="reproductor-disco-centro">
+            <i data-lucide="music" id="iconoMusicaEstatico" class="icono-reproductor"></i>
+            <i data-lucide="volume-2" id="iconoMusicaSonando" class="icono-reproductor oculto"></i>
+        </div>
+        <div class="reproductor-ondas" id="ondasSonido">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </div>
+    
+    <div class="reproductor-info" id="reproductorInfo">
+        <span class="reproductor-etiqueta">Música de la Fiesta</span>
+        <span class="reproductor-tema">El Pájaro Amarillo 🤠</span>
+    </div>
+
+    <!-- Elemento de Audio -->
+    <audio id="audioFiesta" loop preload="auto">
+        <source src="El Pajaro Amarillo.mp3" type="audio/mpeg">
+    </audio>
+</div>

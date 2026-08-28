@@ -1,0 +1,89 @@
+<section class="seccion-espaciado seccion-confirmacion" id="confirmacion">
+    <div class="contenedor-principal centrado-texto">
+
+        <div class="divisor-vaquero">
+            <div class="linea"></div>
+            <div class="icono">
+                <i data-lucide="check-circle-2"></i>
+            </div>
+            <div class="linea"></div>
+        </div>
+
+        <h2 class="subtitulo-cursivo">Tu presencia es importante</h2>
+        <p class="titulo-vaquero">CONFIRMACIÓN DE ASISTENCIA</p>
+        <p class="confirmacion-subtexto">
+            Por favor confírmanos antes del <strong>25 de Septiembre de 2026</strong> para asegurar tu lugar en el rancho.
+        </p>
+
+        <!-- Formulario de Confirmación -->
+        <div class="tarjeta-vaquera confirmacion-tarjeta">
+            <form id="formularioConfirmacion" class="confirmacion-formulario">
+                
+                <div class="campo-grupo">
+                    <label for="campoNombreInvitado" class="campo-etiqueta">
+                        <i data-lucide="user"></i> Nombre / Familia:
+                    </label>
+                    <input 
+                        type="text" 
+                        id="campoNombreInvitado" 
+                        class="campo-entrada" 
+                        placeholder="Ej. Familia Pérez" 
+                        required
+                    >
+                </div>
+
+                <div class="campo-grupo-doble">
+                    <div class="campo-grupo">
+                        <label for="campoPasesConfirmados" class="campo-etiqueta">
+                            <i data-lucide="users"></i> Cantidad de Asistentes:
+                        </label>
+                        <select id="campoPasesConfirmados" class="campo-entrada">
+                            <option value="1">1 Persona</option>
+                            <option value="2" selected>2 Personas</option>
+                            <option value="3">3 Personas</option>
+                            <option value="4">4 Personas</option>
+                            <option value="5">5 Personas</option>
+                        </select>
+                    </div>
+
+                    <div class="campo-grupo">
+                        <label class="campo-etiqueta">
+                            <i data-lucide="help-circle"></i> ¿Asistirás?
+                        </label>
+                        <div class="opciones-asistencia">
+                            <label class="opcion-radio-label">
+                                <input type="radio" name="estadoAsistencia" value="SI" checked>
+                                <span>¡Sí, ahí estaré! 🤠</span>
+                            </label>
+                            <label class="opcion-radio-label">
+                                <input type="radio" name="estadoAsistencia" value="NO">
+                                <span>No podré asistir</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="campo-grupo">
+                    <label for="campoMensajeFelicitacion" class="campo-etiqueta">
+                        <i data-lucide="message-square"></i> Mensaje para Idolina (Opcional):
+                    </label>
+                    <textarea 
+                        id="campoMensajeFelicitacion" 
+                        class="campo-entrada campo-textarea" 
+                        rows="3" 
+                        placeholder="Escribe tus buenos deseos para sus 50 años..."
+                    ></textarea>
+                </div>
+
+                <div class="confirmacion-accion">
+                    <button type="submit" class="boton-vaquero-dorado boton-confirmar-whatsapp">
+                        <i data-lucide="send"></i>
+                        <span>Confirmar Asistencia por WhatsApp</span>
+                    </button>
+                </div>
+
+            </form>
+        </div>
+
+    </div>
+</section>

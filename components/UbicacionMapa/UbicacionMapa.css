@@ -1,0 +1,79 @@
+/* ==========================================================================
+   COMPONENTE: UbicacionMapa (UbicacionMapa.css)
+   ========================================================================== */
+
+.seccion-ubicacion {
+    background: linear-gradient(180deg, #FAF3EC 0%, #FFFDF9 100%);
+}
+
+.ubicacion-subtexto {
+    color: var(--color-texto-suave);
+    font-size: 0.95rem;
+    margin-top: 0.5rem;
+    margin-bottom: 2.5rem;
+}
+
+.ubicacion-tarjeta {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 2.5rem;
+}
+
+.ubicacion-icono-lugar {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--color-terracota), var(--color-cuero));
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.25rem auto;
+    box-shadow: 0 4px 15px rgba(200, 90, 23, 0.3);
+}
+
+.ubicacion-nombre-lugar {
+    font-size: 1.6rem;
+    color: var(--color-madera-oscura);
+    margin-bottom: 0.5rem;
+}
+
+.ubicacion-direccion {
+    font-size: 1rem;
+    color: var(--color-texto-suave);
+    max-width: 550px;
+    margin: 0 auto 1rem auto;
+}
+
+
+
+.ubicacion-mapa-marco {
+    border-radius: 16px;
+    overflow: hidden;
+    border: 2px solid var(--color-pergamino-borde);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    margin-bottom: 2rem;
+}
+
+.ubicacion-mapa-marco iframe {
+    display: block;
+}
+
+.ubicacion-acciones-gps {
+    display: flex;
+    justify-content: center;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+}
+
+@media (max-width: 650px) {
+    .ubicacion-tarjeta {
+        padding: 1.75rem 1.25rem;
+    }
+    .ubicacion-acciones-gps {
+        flex-direction: column;
+    }
+    .ubicacion-acciones-gps a {
+        width: 100%;
+    }
+}
