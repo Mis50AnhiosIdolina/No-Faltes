@@ -9,7 +9,7 @@ import { ServicioInvitados } from '../../assets/js/ServicioInvitados.js';
 
 export const ConfirmacionAsistencia = {
     // Número de teléfono de los organizadores / anfitriona (configurable)
-    numeroTelefonoWhatsApp: "59170000000", // Puede ser actualizado por el usuario
+    numeroTelefonoWhatsApp: "59170269809", // Puede ser actualizado por el usuario
 
     /**
      * Inicializa el componente ConfirmacionAsistencia

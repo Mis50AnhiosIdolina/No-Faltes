@@ -7,7 +7,7 @@
 
 export const ContadorRegresivo = {
     // Fecha del evento: 2 de Octubre de 2026 a las 18:00 horas
-    fechaEvento: new Date("Oct 2, 2026 18:00:00").getTime(),
+    fechaEvento: new Date("Oct 1, 2026 18:00:00").getTime(),
     intervaloId: null,
     ultimoSegundo: -1,
 
