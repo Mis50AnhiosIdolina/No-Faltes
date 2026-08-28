@@ -20,30 +20,24 @@
             <form id="formularioConfirmacion" class="confirmacion-formulario">
                 
                 <div class="campo-grupo">
-                    <label for="campoNombreInvitado" class="campo-etiqueta">
-                        <i data-lucide="user"></i> Nombre / Familia:
+                    <label class="campo-etiqueta">
+                        <i data-lucide="user"></i> Invitado(s) de Honor:
                     </label>
-                    <input 
-                        type="text" 
-                        id="campoNombreInvitado" 
-                        class="campo-entrada" 
-                        placeholder="Ej. Familia Pérez" 
-                        required
-                    >
+                    <div class="campo-nombre-estatico-caja">
+                        <i data-lucide="award" class="icono-nombre-estatico"></i>
+                        <span class="nombre-estatico-texto" id="campoNombreInvitadoTexto">Cargando invitado...</span>
+                    </div>
                 </div>
 
                 <div class="campo-grupo-doble">
                     <div class="campo-grupo">
-                        <label for="campoPasesConfirmados" class="campo-etiqueta">
-                            <i data-lucide="users"></i> Cantidad de Asistentes:
+                        <label class="campo-etiqueta">
+                            <i data-lucide="ticket"></i> Pases Asignados:
                         </label>
-                        <select id="campoPasesConfirmados" class="campo-entrada">
-                            <option value="1">1 Persona</option>
-                            <option value="2" selected>2 Personas</option>
-                            <option value="3">3 Personas</option>
-                            <option value="4">4 Personas</option>
-                            <option value="5">5 Personas</option>
-                        </select>
+                        <div class="campo-pases-estatico-caja">
+                            <span class="pases-estatico-cifra" id="campoPasesValorTexto">1</span>
+                            <span class="pases-estatico-texto" id="campoPasesPluralTexto">Pase Asignado</span>
+                        </div>
                     </div>
 
                     <div class="campo-grupo">

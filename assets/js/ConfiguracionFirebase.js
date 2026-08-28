@@ -6,7 +6,7 @@
  */
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-app.js";
-import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js";
+import { getFirestore, doc, getDoc, getDocs, collection } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js";
 
 // Configuración de Firebase del proyecto "Mis 50 Años Idolina"
 const configuracionFirebase = {
@@ -23,4 +23,4 @@ const configuracionFirebase = {
 const aplicacionFirebase = initializeApp(configuracionFirebase);
 const baseDatosFirestore = getFirestore(aplicacionFirebase);
 
-export { aplicacionFirebase, baseDatosFirestore, doc, getDoc };
+export { aplicacionFirebase, baseDatosFirestore, doc, getDoc, getDocs, collection };

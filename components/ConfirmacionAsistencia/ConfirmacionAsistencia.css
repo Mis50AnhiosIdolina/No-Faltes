@@ -78,6 +78,58 @@
     min-height: 80px;
 }
 
+.campo-nombre-estatico-caja {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.85rem 1.25rem;
+    border-radius: 12px;
+    border: 1.5px solid var(--color-dorado);
+    background: linear-gradient(135deg, #FAF2E8, #F3E5D4);
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.icono-nombre-estatico {
+    color: var(--color-terracota);
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+}
+
+.nombre-estatico-texto {
+    font-family: var(--fuente-elegante);
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--color-madera-oscura);
+    letter-spacing: 0.5px;
+}
+
+.campo-pases-estatico-caja {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1.25rem;
+    border-radius: 12px;
+    border: 1.5px solid var(--color-dorado);
+    background: linear-gradient(135deg, #FAF2E8, #F3E5D4);
+    height: 48px;
+}
+
+.pases-estatico-cifra {
+    font-family: var(--fuente-vaquera);
+    font-size: 1.6rem;
+    color: var(--color-terracota);
+    line-height: 1;
+}
+
+.pases-estatico-texto {
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--color-madera-oscura);
+    text-transform: uppercase;
+}
+
 .opciones-asistencia {
     display: flex;
     gap: 1rem;

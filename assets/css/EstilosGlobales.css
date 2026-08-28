@@ -245,3 +245,85 @@ h1, h2, h3, h4, h5, h6 {
         transform: translateY(-80px) scale(1.6) rotate(180deg);
     }
 }
+
+/* Pantalla de Error Vaquero (Sin GUID o Invitación no encontrada) */
+.pantalla-error-vaquera {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1.5rem;
+    background: linear-gradient(145deg, #2A1810 0%, #150A05 100%);
+    color: var(--color-crema);
+    text-align: center;
+}
+
+.tarjeta-error-vaquera {
+    max-width: 580px;
+    width: 100%;
+    background: linear-gradient(145deg, #3D2214, #27140B);
+    border: 2px solid var(--color-dorado);
+    border-radius: 28px;
+    padding: 3.5rem 2.2rem;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), var(--sombra-dorada);
+    position: relative;
+    overflow: hidden;
+}
+
+.tarjeta-error-vaquera::after {
+    content: '';
+    position: absolute;
+    inset: 8px;
+    border: 1.5px dashed rgba(246, 200, 95, 0.5);
+    border-radius: 22px;
+    pointer-events: none;
+}
+
+.icono-alerta-vaquero {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: rgba(200, 90, 23, 0.2);
+    border: 2px solid var(--color-dorado);
+    color: var(--color-dorado-brillante);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem auto;
+    font-size: 2.5rem;
+}
+
+.icono-alerta-vaquero svg {
+    width: 44px;
+    height: 44px;
+}
+
+.titulo-error-vaquero {
+    font-family: var(--fuente-vaquera);
+    font-size: clamp(1.8rem, 4vw, 2.4rem);
+    color: var(--color-dorado-brillante);
+    letter-spacing: 2px;
+    margin-bottom: 0.5rem;
+    text-shadow: 0 4px 15px rgba(0, 0, 0, 0.7);
+}
+
+.subtitulo-error-vaquero {
+    font-family: var(--fuente-cursiva);
+    font-size: 2.2rem;
+    color: var(--color-pergamino);
+    margin-bottom: 1.5rem;
+}
+
+.mensaje-error-vaquero {
+    font-size: 1rem;
+    color: var(--color-pergamino);
+    line-height: 1.7;
+    margin-bottom: 2rem;
+    opacity: 0.95;
+}
+
+.error-acciones {
+    display: flex;
+    justify-content: center;
+}
+

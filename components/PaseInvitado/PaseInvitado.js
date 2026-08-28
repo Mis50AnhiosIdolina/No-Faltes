@@ -45,13 +45,8 @@ export const PaseInvitado = {
 
         if (elementoNombre) elementoNombre.textContent = this.datosInvitado.nombre;
         if (elementoPases) elementoPases.textContent = `${this.datosInvitado.pases}`;
-        if (elementoMesa) elementoMesa.textContent = this.datosInvitado.mesa || 'Mesa Reservada';
         if (elementoMensaje && this.datosInvitado.mensajePersonalizado) {
-            elementoMensaje.textContent = `"${this.datosInvitado.mensajePersonalizado}"`;
-        }
-        if (elementoIdVisual && this.datosInvitado.id) {
-            const sufijoId = this.datosInvitado.id.length > 8 ? this.datosInvitado.id.substring(0, 8).toUpperCase() : this.datosInvitado.id.toUpperCase();
-            elementoIdVisual.textContent = `ID: #${sufijoId}`;
+            elementoMensaje.textContent = `“${this.datosInvitado.mensajePersonalizado}”`;
         }
     },
 

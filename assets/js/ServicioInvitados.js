@@ -1,71 +1,105 @@
 /**
  * ==========================================================================
  * SERVICIO DE INVITADOS (ServicioInvitados.js)
- * Consulta en tiempo real los datos del invitado en Firestore según el parámetro '?q='.
+ * Valida el GUID en Firestore y extrae únicamente 'Nombre' y 'Pases'.
+ * Soporta colecciones con o sin espacio final ("invitados" / "invitados ").
  * ==========================================================================
  */
 
-import { baseDatosFirestore, doc, getDoc } from './ConfiguracionFirebase.js';
+import { baseDatosFirestore, doc, getDoc, getDocs, collection } from './ConfiguracionFirebase.js';
 
 export const ServicioInvitados = {
+    // Mensaje fijo para todos los pases
+    mensajeEstatico: "¡Te esperamos con tu mejor porte vaquero, botas y sombrero para celebrar juntos este medio siglo de vida!",
+
+    // Nombres posibles de la colección (incluyendo si se guardó con espacio al final)
+    nombresColeccion: ["invitados", "invitados ", "Invitados"],
+
     /**
      * Obtiene el identificador del invitado desde los parámetros de la URL (?q=...)
      * @returns {string|null}
      */
     obtenerIdInvitadoDesdeUrl() {
         const parametrosUrl = new URLSearchParams(window.location.search);
-        return parametrosUrl.get('q');
+        const parametroQ = parametrosUrl.get('q');
+        return parametroQ ? decodeURIComponent(parametroQ).trim() : null;
     },
 
     /**
-     * Consulta los datos del invitado en la colección "invitados" de Firestore
-     * @param {string} idInvitado
-     * @returns {Promise<Object>}
+     * Consulta y valida el documento del invitado en Firestore
+     * @param {string|null} idInvitado
+     * @returns {Promise<Object|null>} Retorna los datos si existe, o null si es inválido
      */
     async obtenerDatosInvitado(idInvitado) {
-        // Invitado por defecto cuando no se pasa ningún ID en la URL
-        const invitadoPorDefecto = {
-            id: 'general',
-            nombre: "FAMILIA & AMIGOS DE IDOLINA",
-            pases: 2,
-            mesa: "Mesa Reservada",
-            mensajePersonalizado: "¡Te esperamos con tu mejor porte vaquero, botas y sombrero para celebrar juntos este medio siglo de vida!"
-        };
-
         if (!idInvitado) {
-            return invitadoPorDefecto;
+            return null;
         }
+
+        const idLimpio = idInvitado.trim();
 
         try {
-            // Referencia al documento en la colección 'invitados'
-            const referenciaDocumento = doc(baseDatosFirestore, "invitados", idInvitado.trim());
-            const instantaneaDocumento = await getDoc(referenciaDocumento);
+            console.log(`🔍 Consultando Firestore para ID: "${idLimpio}"...`);
 
-            if (instantaneaDocumento.exists()) {
-                const datos = instantaneaDocumento.data();
-                
-                // Normalización de datos obtenidos de Firestore
-                return {
-                    id: idInvitado,
-                    nombre: datos.nombre ? datos.nombre.toUpperCase() : "INVITADO DE HONOR",
-                    pases: datos.pases !== undefined ? Number(datos.pases) : 2,
-                    mesa: datos.mesa || "Mesa Reservada",
-                    mensajePersonalizado: datos.mensaje || invitadoPorDefecto.mensajePersonalizado
-                };
-            } else {
-                console.warn(`No se encontró ningún documento con el ID '${idInvitado}' en la colección 'invitados'.`);
+            // Probar en las posibles variantes del nombre de la colección
+            for (const nombreColeccion of this.nombresColeccion) {
+                // 1. Intento directo por ID
+                const referenciaDocumento = doc(baseDatosFirestore, nombreColeccion, idLimpio);
+                const instantaneaDocumento = await getDoc(referenciaDocumento);
+
+                if (instantaneaDocumento.exists()) {
+                    const datos = instantaneaDocumento.data();
+                    console.log(`✅ ¡Encontrado con éxito en colección '${nombreColeccion}'!`, datos);
+
+                    const nombreInvitado = datos.Nombre || datos.nombre || "INVITADO ESPECIAL";
+                    const numeroPases = datos.Pases !== undefined 
+                        ? Number(datos.Pases) 
+                        : (datos.pases !== undefined ? Number(datos.pases) : 1);
+
+                    return {
+                        id: idLimpio,
+                        nombre: String(nombreInvitado).toUpperCase(),
+                        pases: numeroPases,
+                        mensajePersonalizado: this.mensajeEstatico,
+                        valido: true
+                    };
+                }
+
+                // 2. Intento escaneando la colección
+                const coleccionRef = collection(baseDatosFirestore, nombreColeccion);
+                const instantaneaColeccion = await getDocs(coleccionRef);
+
+                if (instantaneaColeccion.size > 0) {
+                    console.log(`📋 Colección '${nombreColeccion}' tiene ${instantaneaColeccion.size} documentos.`);
+
+                    for (const documentoSnapshot of instantaneaColeccion.docs) {
+                        const docId = documentoSnapshot.id.trim();
+                        const datos = documentoSnapshot.data();
+
+                        if (docId.toLowerCase() === idLimpio.toLowerCase() || docId === idLimpio) {
+                            console.log(`✅ Coincidencia encontrada con ID="${docId}":`, datos);
+
+                            const nombreInvitado = datos.Nombre || datos.nombre || "INVITADO ESPECIAL";
+                            const numeroPases = datos.Pases !== undefined 
+                                ? Number(datos.Pases) 
+                                : (datos.pases !== undefined ? Number(datos.pases) : 1);
+
+                            return {
+                                id: docId,
+                                nombre: String(nombreInvitado).toUpperCase(),
+                                pases: numeroPases,
+                                mensajePersonalizado: this.mensajeEstatico,
+                                valido: true
+                            };
+                        }
+                    }
+                }
             }
-        } catch (error) {
-            console.error("Error al consultar invitado en Firestore:", error);
-        }
 
-        // Si el ID no existe en la base de datos o hay un error de conexión
-        return {
-            id: idInvitado,
-            nombre: "INVITADO DE HONOR",
-            pases: 2,
-            mesa: "Mesa Reservada",
-            mensajePersonalizado: invitadoPorDefecto.mensajePersonalizado
-        };
+            console.warn(`❌ El ID '${idLimpio}' no coincide con ningún documento en Firestore.`);
+            return null;
+        } catch (error) {
+            console.error("🚨 Error al consultar Firestore:", error);
+            return null;
+        }
     }
 };

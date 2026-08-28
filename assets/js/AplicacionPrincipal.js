@@ -2,10 +2,11 @@
  * ==========================================================================
  * APLICACIÓN PRINCIPAL (AplicacionPrincipal.js)
  * Orquestador modular del sitio web "Mis 50 Años Idolina".
- * Carga e inicializa cada componente de forma limpia y desacoplada.
+ * Valida el GUID de Firestore antes de permitir el acceso a la invitación.
  * ==========================================================================
  */
 
+import { ServicioInvitados } from './ServicioInvitados.js';
 import { HeroPrincipal } from '../../components/HeroPrincipal/HeroPrincipal.js';
 import { ReproductorMusica } from '../../components/ReproductorMusica/ReproductorMusica.js';
 import { PaseInvitado } from '../../components/PaseInvitado/PaseInvitado.js';
@@ -32,11 +33,23 @@ class Aplicacion {
     }
 
     /**
-     * Inicializa la aplicación completa
+     * Inicializa la aplicación completa con validación de GUID
      */
     async iniciar() {
-        console.log('🤠 Iniciando Invitación Web: Mis 50 Años Idolina...');
-        
+        console.log('🤠 Verificando enlace de invitación...');
+
+        const idInvitado = ServicioInvitados.obtenerIdInvitadoDesdeUrl();
+        const datosInvitado = await ServicioInvitados.obtenerDatosInvitado(idInvitado);
+
+        // Si NO viene el GUID en la URL o NO existe en Firestore:
+        if (!datosInvitado) {
+            this.mostrarPantallaErrorVaquera();
+            return;
+        }
+
+        console.log(`✅ Invitado verificado: ${datosInvitado.nombre} (${datosInvitado.pases} pases)`);
+
+        // Si el GUID es válido, montar todos los componentes normalmente
         for (const item of this.listaComponentes) {
             const contenedor = document.querySelector(item.selector);
             if (contenedor && item.modulo && typeof item.modulo.iniciar === 'function') {
@@ -45,17 +58,53 @@ class Aplicacion {
                 } catch (error) {
                     console.error(`Error al inicializar componente ${item.nombre}:`, error);
                 }
-            } else {
-                console.warn(`Contenedor o módulo no encontrado para: ${item.nombre}`);
             }
         }
 
-        // Renderizar iconos globales Lucide una vez montados todos los componentes
+        // Renderizar iconos globales Lucide
         if (window.lucide) {
             window.lucide.createIcons();
         }
 
         console.log('✅ Todos los componentes cargados exitosamente.');
+    }
+
+    /**
+     * Muestra la pantalla de error vaquero cuando no hay GUID válido
+     */
+    mostrarPantallaErrorVaquera() {
+        document.body.innerHTML = `
+            <div class="pantalla-error-vaquera">
+                <div class="tarjeta-error-vaquera">
+                    <div class="icono-alerta-vaquero">
+                        <i data-lucide="shield-alert"></i>
+                    </div>
+                    <h1 class="titulo-error-vaquero">¡ALTO AHÍ, VAQUERO!</h1>
+                    <p class="subtitulo-error-vaquero">Tenemos un lazo desatado en tu invitación...</p>
+                    
+                    <p class="mensaje-error-vaquero">
+                        Lo sentimos, para ver tu pase exclusivo necesitas ingresar mediante el enlace personalizado oficial que te enviaron los anfitriones.
+                    </p>
+
+                    <div class="divisor-vaquero" style="max-width: 200px; margin: 1.5rem auto;">
+                        <div class="linea"></div>
+                        <div class="icono">★</div>
+                        <div class="linea"></div>
+                    </div>
+
+                    <div class="error-acciones">
+                        <a href="https://api.whatsapp.com/send?phone=59170269809&text=${encodeURIComponent('Hola, intenté ingresar a la invitación de los 50 Años de Idolina pero no tengo mi enlace personalizado. ¿Podrían facilitármelo por favor? 🤠')}" target="_blank" class="boton-vaquero-dorado">
+                            <i data-lucide="message-circle"></i>
+                            <span>Solicitar Mi Enlace por WhatsApp</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        `;
+
+        if (window.lucide) {
+            window.lucide.createIcons();
+        }
     }
 }
 

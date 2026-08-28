@@ -1,15 +1,20 @@
 /**
  * ==========================================================================
  * COMPONENTE: ConfirmacionAsistencia (ConfirmacionAsistencia.js)
- * Maneja el formulario de confirmación y generación de mensaje para WhatsApp.
+ * Maneja el formulario de confirmación con envío doble a WhatsApp.
+ * Número Principal: 70269809 | Notificación Organizador: 71147221
  * ==========================================================================
  */
 
 import { ServicioInvitados } from '../../assets/js/ServicioInvitados.js';
 
 export const ConfirmacionAsistencia = {
-    // Número de teléfono de los organizadores / anfitriona (configurable)
-    numeroTelefonoWhatsApp: "59170269809", // Puede ser actualizado por el usuario
+    // Números de teléfono de destino (con código de país Bolivia 591)
+    numeroPrincipal: "59170269809",
+    numeroOrganizador: "59171147221",
+
+    nombreInvitado: "INVITADO DE HONOR",
+    pasesAsignados: 1,
 
     /**
      * Inicializa el componente ConfirmacionAsistencia
@@ -21,7 +26,7 @@ export const ConfirmacionAsistencia = {
             const plantillaHtml = await respuesta.text();
             contenedor.innerHTML = plantillaHtml;
 
-            this.inicializarDatosInvitado();
+            await this.inicializarDatosInvitado();
             this.configurarFormulario();
             this.configurarIconos();
         } catch (error) {
@@ -30,26 +35,36 @@ export const ConfirmacionAsistencia = {
     },
 
     /**
-     * Pre-rellena el formulario con los datos del invitado
+     * Pre-rellena el formulario con los datos estáticos del invitado y pases
      */
     async inicializarDatosInvitado() {
         const idInvitado = ServicioInvitados.obtenerIdInvitadoDesdeUrl();
         const datos = await ServicioInvitados.obtenerDatosInvitado(idInvitado);
 
-        const campoNombre = document.getElementById('campoNombreInvitado');
-        const campoPases = document.getElementById('campoPasesConfirmados');
+        const elementoNombreTexto = document.getElementById('campoNombreInvitadoTexto');
+        const elementoPasesCifra = document.getElementById('campoPasesValorTexto');
+        const elementoPasesPlural = document.getElementById('campoPasesPluralTexto');
 
-        if (campoNombre && datos && datos.nombre && datos.nombre !== "INVITADO DE HONOR" && datos.nombre !== "FAMILIA & AMIGOS DE IDOLINA") {
-            campoNombre.value = datos.nombre;
-        }
+        if (datos) {
+            this.nombreInvitado = datos.nombre || "INVITADO DE HONOR";
+            this.pasesAsignados = datos.pases || 1;
 
-        if (campoPases && datos && datos.pases) {
-            campoPases.value = String(Math.min(datos.pases, 5));
+            if (elementoNombreTexto) {
+                elementoNombreTexto.textContent = this.nombreInvitado;
+            }
+
+            if (elementoPasesCifra) {
+                elementoPasesCifra.textContent = `${this.pasesAsignados}`;
+            }
+
+            if (elementoPasesPlural) {
+                elementoPasesPlural.textContent = this.pasesAsignados === 1 ? 'Pase Asignado' : 'Pases Asignados';
+            }
         }
     },
 
     /**
-     * Configura el envío del formulario a WhatsApp
+     * Configura el envío del formulario a ambos números de WhatsApp
      */
     configurarFormulario() {
         const formulario = document.getElementById('formularioConfirmacion');
@@ -58,32 +73,51 @@ export const ConfirmacionAsistencia = {
         formulario.addEventListener('submit', (evento) => {
             evento.preventDefault();
 
-            const nombre = document.getElementById('campoNombreInvitado')?.value || "Invitado";
-            const cantidad = document.getElementById('campoPasesConfirmados')?.value || "1";
             const radioAsistencia = document.querySelector('input[name="estadoAsistencia"]:checked')?.value || "SI";
             const mensajeOpcional = document.getElementById('campoMensajeFelicitacion')?.value || "";
 
-            let textoWhatsApp = "";
-
+            // 1. Mensaje para la festejada (70269809)
+            let textoFestejada = "";
             if (radioAsistencia === "SI") {
-                textoWhatsApp = `🤠 *CONFIRMACIÓN DE ASISTENCIA - MIS 50 AÑOS IDOLINA*\n\n` +
-                    `✨ *Invitado:* ${nombre}\n` +
+                textoFestejada = `🤠 *CONFIRMACIÓN DE ASISTENCIA - MIS 50 AÑOS IDOLINA*\n\n` +
+                    `✨ *Invitado:* ${this.nombreInvitado}\n` +
                     `✅ *Estado:* ¡Confirmo mi asistencia con mucho gusto!\n` +
-                    `👥 *Personas que asistirán:* ${cantidad}\n`;
+                    `🎟️ *Pases Confirmados:* ${this.pasesAsignados} ${this.pasesAsignados === 1 ? 'persona' : 'personas'}\n`;
             } else {
-                textoWhatsApp = `🌾 *MIS 50 AÑOS IDOLINA*\n\n` +
-                    `✨ *Invitado:* ${nombre}\n` +
+                textoFestejada = `🌾 *MIS 50 AÑOS IDOLINA*\n\n` +
+                    `✨ *Invitado:* ${this.nombreInvitado}\n` +
                     `❌ *Estado:* Lamentablemente no podré asistir esta vez, pero les mando un fuerte abrazo.\n`;
             }
 
             if (mensajeOpcional.trim().length > 0) {
-                textoWhatsApp += `💌 *Mensaje para Idolina:* "${mensajeOpcional.trim()}"\n`;
+                textoFestejada += `💌 *Mensaje para Idolina:* "${mensajeOpcional.trim()}"\n`;
             }
+            textoFestejada += `\n🎂 ¡Muchas felicidades en tus 50 Años! 🎉`;
 
-            textoWhatsApp += `\n🎂 ¡Muchas felicidades en tus 50 Años! 🎉`;
+            // 2. Mensaje de notificación para el organizador (71147221)
+            let textoOrganizador = `🔔 *NUEVA CONFIRMACIÓN REGISTRADA - 50 AÑOS IDOLINA*\n\n` +
+                `👤 *Participante:* ${this.nombreInvitado}\n` +
+                `🎟️ *Pases Asignados:* ${this.pasesAsignados}\n` +
+                `📌 *Respuesta:* ${radioAsistencia === "SI" ? "✅ ASISTIRÁ" : "❌ NO ASISTIRÁ"}\n`;
 
-            const urlWhatsApp = `https://api.whatsapp.com/send?phone=${this.numeroTelefonoWhatsApp}&text=${encodeURIComponent(textoWhatsApp)}`;
-            window.open(urlWhatsApp, '_blank');
+            if (mensajeOpcional.trim().length > 0) {
+                textoOrganizador += `💬 *Mensaje:* "${mensajeOpcional.trim()}"\n`;
+            }
+            textoOrganizador += `\n🤠 Notificación automática del sistema web.`;
+
+            // Enlace de WhatsApp principal
+            const urlWhatsAppPrincipal = `https://api.whatsapp.com/send?phone=${this.numeroPrincipal}&text=${encodeURIComponent(textoFestejada)}`;
+            
+            // Enlace de WhatsApp secundario para el organizador
+            const urlWhatsAppOrganizador = `https://api.whatsapp.com/send?phone=${this.numeroOrganizador}&text=${encodeURIComponent(textoOrganizador)}`;
+
+            // Abre el chat principal para la homenajeada
+            window.open(urlWhatsAppPrincipal, '_blank');
+
+            // Abre la notificación para el organizador (71147221)
+            setTimeout(() => {
+                window.open(urlWhatsAppOrganizador, '_blank');
+            }, 600);
         });
     },
 
