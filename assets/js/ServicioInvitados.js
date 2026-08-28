@@ -1,35 +1,15 @@
 /**
  * ==========================================================================
  * SERVICIO DE INVITADOS (ServicioInvitados.js)
- * Maneja la lectura de parámetros URL (?q=...), búsqueda de invitados y pases.
+ * Consulta en tiempo real los datos del invitado en Firestore según el parámetro '?q='.
  * ==========================================================================
  */
 
-export const ServicioInvitados = {
-    // Base de datos de respaldo / invitados de prueba
-    invitadosEjemplo: {
-        "OLosgPYv52Exv892xflj": {
-            nombre: "Familia Cuellar Arias",
-            pases: 4,
-            mesa: "Mesa VIP El Rodeo",
-            mensajePersonalizado: "¡Será un honor compartir este momento inolvidable con ustedes!"
-        },
-        "invitado-especial": {
-            nombre: "Familia Guasde",
-            pases: 3,
-            mesa: "Mesa Principal",
-            mensajePersonalizado: "¡Los esperamos con sus mejores botas y sombreros!"
-        },
-        "amigos": {
-            nombre: "Amigos de Idolina",
-            pases: 2,
-            mesa: "Mesa Vaquera",
-            mensajePersonalizado: "¡Acompáñanos a brindar por los 50 años!"
-        }
-    },
+import { baseDatosFirestore, doc, getDoc } from './ConfiguracionFirebase.js';
 
+export const ServicioInvitados = {
     /**
-     * Obtiene el identificador del invitado desde la URL
+     * Obtiene el identificador del invitado desde los parámetros de la URL (?q=...)
      * @returns {string|null}
      */
     obtenerIdInvitadoDesdeUrl() {
@@ -38,12 +18,12 @@ export const ServicioInvitados = {
     },
 
     /**
-     * Consulta los datos del invitado por su ID
+     * Consulta los datos del invitado en la colección "invitados" de Firestore
      * @param {string} idInvitado
      * @returns {Promise<Object>}
      */
     async obtenerDatosInvitado(idInvitado) {
-        // Invitado por defecto estático
+        // Invitado por defecto cuando no se pasa ningún ID en la URL
         const invitadoPorDefecto = {
             id: 'general',
             nombre: "FAMILIA & AMIGOS DE IDOLINA",
@@ -56,41 +36,36 @@ export const ServicioInvitados = {
             return invitadoPorDefecto;
         }
 
-        // Si Firebase está configurado en window.db
-        if (window.db && typeof window.db.collection === 'function') {
-            try {
-                const referenciaDoc = window.db.collection("invitados").doc(idInvitado);
-                const documento = await referenciaDoc.get();
-                if (documento.exists) {
-                    const datos = documento.data();
-                    return {
-                        id: idInvitado,
-                        nombre: datos.nombre ? datos.nombre.toUpperCase() : "INVITADO ESPECIAL",
-                        pases: datos.pases || 1,
-                        mesa: datos.mesa || "Mesa Especial",
-                        mensajePersonalizado: datos.mensaje || invitadoPorDefecto.mensajePersonalizado
-                    };
-                }
-            } catch (error) {
-                console.warn("No se pudo conectar a Firebase, usando datos locales:", error);
+        try {
+            // Referencia al documento en la colección 'invitados'
+            const referenciaDocumento = doc(baseDatosFirestore, "invitados", idInvitado.trim());
+            const instantaneaDocumento = await getDoc(referenciaDocumento);
+
+            if (instantaneaDocumento.exists()) {
+                const datos = instantaneaDocumento.data();
+                
+                // Normalización de datos obtenidos de Firestore
+                return {
+                    id: idInvitado,
+                    nombre: datos.nombre ? datos.nombre.toUpperCase() : "INVITADO DE HONOR",
+                    pases: datos.pases !== undefined ? Number(datos.pases) : 2,
+                    mesa: datos.mesa || "Mesa Reservada",
+                    mensajePersonalizado: datos.mensaje || invitadoPorDefecto.mensajePersonalizado
+                };
+            } else {
+                console.warn(`No se encontró ningún documento con el ID '${idInvitado}' en la colección 'invitados'.`);
             }
+        } catch (error) {
+            console.error("Error al consultar invitado en Firestore:", error);
         }
 
-        // Búsqueda en base local de ejemplo
-        if (this.invitadosEjemplo[idInvitado]) {
-            return {
-                id: idInvitado,
-                ...this.invitadosEjemplo[idInvitado]
-            };
-        }
-
-        // Si se pasó un ID cualquiera pero no está en la lista de ejemplo
+        // Si el ID no existe en la base de datos o hay un error de conexión
         return {
             id: idInvitado,
-            nombre: "INVITADO ESPECIAL",
+            nombre: "INVITADO DE HONOR",
             pases: 2,
-            mesa: "Mesa Asignada",
-            mensajePersonalizado: "¡Ven a celebrar junto a nosotros este gran día campirano!"
+            mesa: "Mesa Reservada",
+            mensajePersonalizado: invitadoPorDefecto.mensajePersonalizado
         };
     }
 };

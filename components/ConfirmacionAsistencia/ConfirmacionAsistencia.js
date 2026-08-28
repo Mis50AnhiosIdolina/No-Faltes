@@ -39,7 +39,7 @@ export const ConfirmacionAsistencia = {
         const campoNombre = document.getElementById('campoNombreInvitado');
         const campoPases = document.getElementById('campoPasesConfirmados');
 
-        if (campoNombre && datos && datos.nombre && datos.nombre !== "INVITADO DE HONOR") {
+        if (campoNombre && datos && datos.nombre && datos.nombre !== "INVITADO DE HONOR" && datos.nombre !== "FAMILIA & AMIGOS DE IDOLINA") {
             campoNombre.value = datos.nombre;
         }
 
