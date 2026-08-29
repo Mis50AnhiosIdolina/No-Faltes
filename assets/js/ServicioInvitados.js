@@ -10,7 +10,7 @@ import { baseDatosFirestore, doc, getDoc, getDocs, collection } from './Configur
 
 export const ServicioInvitados = {
     // Mensaje fijo para todos los pases
-    mensajeEstatico: "¡Te esperamos con tu mejor porte vaquero, botas y sombrero para celebrar juntos este medio siglo de vida!",
+    mensajeEstatico: "Recepción exclusiva para adultos (no niños). ¡Te esperamos con tu mejor porte vaquero!",
 
     // Nombres posibles de la colección (incluyendo si se guardó con espacio al final)
     nombresColeccion: ["invitados", "invitados ", "Invitados"],
