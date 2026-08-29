@@ -34,20 +34,31 @@
                 <div class="boleto-divisor-interno"></div>
 
                 <div class="boleto-detalles-invitado">
-                    <p class="boleto-saludo">INVITACIÓN DE HONOR RESERVADA PARA:</p>
-                    <h3 class="boleto-nombre-invitado" id="paseNombreInvitado">FAMILIA & AMIGOS DE IDOLINA</h3>
-
-                    <div class="boleto-pases-badge">
-                        <div class="boleto-pases-cifra" id="paseNumeroPases">2</div>
-                        <div class="boleto-pases-etiqueta">
-                            <span class="pases-texto-grande">PASES ASIGNADOS</span>
+                    <!-- Spinner de Avioneta (Pájaro Amarillo) -->
+                    <div class="contenedor-avioneta-loader" id="paseLocalSpinner">
+                        <div class="pista-vuelo-circular">
+                            <div class="linea-trayectoria"></div>
+                            <div class="avioneta-rotacion">
+                                <i data-lucide="plane" class="icono-avioneta"></i>
+                            </div>
                         </div>
+                        <span class="texto-vuelo-cargando">Cargando pase...</span>
                     </div>
 
-                    <p class="boleto-mensaje-personal" id="paseMensajePersonalizado">
-                        “¡Te esperamos con tu mejor porte vaquero, botas y sombrero para celebrar juntos este medio
-                        siglo de vida!”
-                    </p>
+                    <!-- Detalles reales (ocultos inicialmente) -->
+                    <div id="paseDatosReales" class="oculto">
+                        <p class="boleto-saludo">INVITACIÓN DE HONOR RESERVADA PARA:</p>
+                        <h3 class="boleto-nombre-invitado" id="paseNombreInvitado"></h3>
+
+                        <div class="boleto-pases-badge">
+                            <div class="boleto-pases-cifra" id="paseNumeroPases"></div>
+                            <div class="boleto-pases-etiqueta">
+                                <span class="pases-texto-grande">PASES ASIGNADOS</span>
+                            </div>
+                        </div>
+
+                        <p class="boleto-mensaje-personal" id="paseMensajePersonalizado"></p>
+                    </div>
                 </div>
             </div>
 

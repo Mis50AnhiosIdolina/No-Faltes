@@ -36,7 +36,7 @@ class Aplicacion {
      * Inicializa la aplicación completa con validación de GUID y spinner
      */
     async iniciar() {
-        console.log('🤠 Verificando enlace de invitación en Firestore...');
+        console.log('🤠 Iniciando carga progresiva de la invitación...');
 
         // Renderizar iconos iniciales (para el spinner)
         if (window.lucide) {
@@ -44,18 +44,11 @@ class Aplicacion {
         }
 
         const idInvitado = ServicioInvitados.obtenerIdInvitadoDesdeUrl();
-        const datosInvitado = await ServicioInvitados.obtenerDatosInvitado(idInvitado);
+        
+        // Iniciar la consulta de Firestore de inmediato en segundo plano
+        const promesaDatos = ServicioInvitados.obtenerDatosInvitado(idInvitado);
 
-        // Si NO viene el GUID en la URL o NO existe en Firestore:
-        if (!datosInvitado) {
-            this.ocultarPantallaCarga();
-            this.mostrarPantallaErrorVaquera();
-            return;
-        }
-
-        console.log(`✅ Invitado verificado: ${datosInvitado.nombre} (${datosInvitado.pases} pases)`);
-
-        // Si el GUID es válido, montar todos los componentes normalmente
+        // Montar todos los componentes de la invitación de inmediato
         for (const item of this.listaComponentes) {
             const contenedor = document.querySelector(item.selector);
             if (contenedor && item.modulo && typeof item.modulo.iniciar === 'function') {
@@ -72,9 +65,20 @@ class Aplicacion {
             window.lucide.createIcons();
         }
 
-        // Ocultar pantalla de carga suavemente
+        // Ocultar la pantalla de carga de inmediato para visualización instantánea
         this.ocultarPantallaCarga();
-        console.log('✅ Todos los componentes cargados exitosamente.');
+        console.log('⚡ Interfaz cargada instantáneamente. Validando invitación...');
+
+        // Esperar la validación de Firestore en segundo plano
+        const datosInvitado = await promesaDatos;
+
+        // Si NO existe el invitado o el ID es inválido, bloquear con la pantalla de error
+        if (!datosInvitado) {
+            this.mostrarPantallaErrorVaquera();
+            return;
+        }
+
+        console.log(`✅ Invitado verificado en segundo plano: ${datosInvitado.nombre} (${datosInvitado.pases} pases)`);
     }
 
     /**

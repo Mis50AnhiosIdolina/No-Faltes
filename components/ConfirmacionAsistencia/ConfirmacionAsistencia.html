@@ -17,7 +17,18 @@
 
         <!-- Formulario de Confirmación -->
         <div class="tarjeta-vaquera confirmacion-tarjeta">
-            <form id="formularioConfirmacion" class="confirmacion-formulario">
+            <!-- Spinner de Avioneta (Pájaro Amarillo) -->
+            <div class="contenedor-avioneta-loader" id="rsvpLocalSpinner">
+                <div class="pista-vuelo-circular">
+                    <div class="linea-trayectoria"></div>
+                    <div class="avioneta-rotacion">
+                        <i data-lucide="plane" class="icono-avioneta"></i>
+                    </div>
+                </div>
+                <span class="texto-vuelo-cargando">Cargando formulario...</span>
+            </div>
+
+            <form id="formularioConfirmacion" class="confirmacion-formulario oculto">
                 
                 <div class="campo-grupo">
                     <label class="campo-etiqueta">

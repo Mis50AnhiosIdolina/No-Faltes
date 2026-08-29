@@ -20,12 +20,14 @@ export const PaseInvitado = {
             const plantillaHtml = await respuesta.text();
             contenedor.innerHTML = plantillaHtml;
 
-            // Obtener el ID de la URL
-            const idInvitado = ServicioInvitados.obtenerIdInvitadoDesdeUrl();
-            this.datosInvitado = await ServicioInvitados.obtenerDatosInvitado(idInvitado);
-
-            this.actualizarVistaBoleto();
             this.configurarIconos();
+
+            // Obtener el ID de la URL y consultar en segundo plano sin bloquear
+            const idInvitado = ServicioInvitados.obtenerIdInvitadoDesdeUrl();
+            ServicioInvitados.obtenerDatosInvitado(idInvitado).then(datos => {
+                this.datosInvitado = datos;
+                this.actualizarVistaBoleto();
+            });
         } catch (error) {
             console.error('Error al cargar PaseInvitado:', error);
         }
@@ -39,15 +41,19 @@ export const PaseInvitado = {
 
         const elementoNombre = document.getElementById('paseNombreInvitado');
         const elementoPases = document.getElementById('paseNumeroPases');
-        const elementoMesa = document.getElementById('paseMesaAsignada');
         const elementoMensaje = document.getElementById('paseMensajePersonalizado');
-        const elementoIdVisual = document.getElementById('paseIdVisual');
 
         if (elementoNombre) elementoNombre.textContent = this.datosInvitado.nombre;
         if (elementoPases) elementoPases.textContent = `${this.datosInvitado.pases}`;
         if (elementoMensaje && this.datosInvitado.mensajePersonalizado) {
             elementoMensaje.textContent = `“${this.datosInvitado.mensajePersonalizado}”`;
         }
+
+        // Ocultar spinner local y mostrar datos reales del boleto
+        const spinnerLocal = document.getElementById('paseLocalSpinner');
+        const datosReales = document.getElementById('paseDatosReales');
+        if (spinnerLocal) spinnerLocal.classList.add('oculto');
+        if (datosReales) datosReales.classList.remove('oculto');
     },
 
     configurarIconos() {

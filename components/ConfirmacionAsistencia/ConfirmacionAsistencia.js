@@ -26,7 +26,7 @@ export const ConfirmacionAsistencia = {
             const plantillaHtml = await respuesta.text();
             contenedor.innerHTML = plantillaHtml;
 
-            await this.inicializarDatosInvitado();
+            this.inicializarDatosInvitado();
             this.configurarFormulario();
             this.configurarIconos();
         } catch (error) {
@@ -61,6 +61,12 @@ export const ConfirmacionAsistencia = {
                 elementoPasesPlural.textContent = this.pasesAsignados === 1 ? 'Pase Asignado' : 'Pases Asignados';
             }
         }
+
+        // Ocultar el spinner local y mostrar el formulario de confirmación real
+        const spinnerLocal = document.getElementById('rsvpLocalSpinner');
+        const formulario = document.getElementById('formularioConfirmacion');
+        if (spinnerLocal) spinnerLocal.classList.add('oculto');
+        if (formulario) formulario.classList.remove('oculto');
     },
 
     /**

@@ -15,6 +15,9 @@ export const ServicioInvitados = {
     // Nombres posibles de la colección (incluyendo si se guardó con espacio al final)
     nombresColeccion: ["invitados", "invitados ", "Invitados"],
 
+    // Promesa de la consulta para evitar llamadas múltiples redundantes
+    promesaDatos: null,
+
     /**
      * Obtiene el identificador del invitado desde los parámetros de la URL (?q=...)
      * @returns {string|null}
@@ -37,69 +40,77 @@ export const ServicioInvitados = {
 
         const idLimpio = idInvitado.trim();
 
-        try {
-            console.log(`🔍 Consultando Firestore para ID: "${idLimpio}"...`);
+        if (this.promesaDatos) {
+            return this.promesaDatos;
+        }
 
-            // Probar en las posibles variantes del nombre de la colección
-            for (const nombreColeccion of this.nombresColeccion) {
-                // 1. Intento directo por ID
-                const referenciaDocumento = doc(baseDatosFirestore, nombreColeccion, idLimpio);
-                const instantaneaDocumento = await getDoc(referenciaDocumento);
+        this.promesaDatos = (async () => {
+            try {
+                console.log(`🔍 Consultando Firestore para ID: "${idLimpio}"...`);
 
-                if (instantaneaDocumento.exists()) {
-                    const datos = instantaneaDocumento.data();
-                    console.log(`✅ ¡Encontrado con éxito en colección '${nombreColeccion}'!`, datos);
+                // Probar en las posibles variantes del nombre de la colección
+                for (const nombreColeccion of this.nombresColeccion) {
+                    // 1. Intento directo por ID
+                    const referenciaDocumento = doc(baseDatosFirestore, nombreColeccion, idLimpio);
+                    const instantaneaDocumento = await getDoc(referenciaDocumento);
 
-                    const nombreInvitado = datos.Nombre || datos.nombre || "INVITADO ESPECIAL";
-                    const numeroPases = datos.Pases !== undefined 
-                        ? Number(datos.Pases) 
-                        : (datos.pases !== undefined ? Number(datos.pases) : 1);
+                    if (instantaneaDocumento.exists()) {
+                        const datos = instantaneaDocumento.data();
+                        console.log(`✅ ¡Encontrado con éxito en colección '${nombreColeccion}'!`, datos);
 
-                    return {
-                        id: idLimpio,
-                        nombre: String(nombreInvitado).toUpperCase(),
-                        pases: numeroPases,
-                        mensajePersonalizado: this.mensajeEstatico,
-                        valido: true
-                    };
-                }
+                        const nombreInvitado = datos.Nombre || datos.nombre || "INVITADO ESPECIAL";
+                        const numeroPases = datos.Pases !== undefined 
+                            ? Number(datos.Pases) 
+                            : (datos.pases !== undefined ? Number(datos.pases) : 1);
 
-                // 2. Intento escaneando la colección
-                const coleccionRef = collection(baseDatosFirestore, nombreColeccion);
-                const instantaneaColeccion = await getDocs(coleccionRef);
+                        return {
+                            id: idLimpio,
+                            nombre: String(nombreInvitado).toUpperCase(),
+                            pases: numeroPases,
+                            mensajePersonalizado: this.mensajeEstatico,
+                            valido: true
+                        };
+                    }
 
-                if (instantaneaColeccion.size > 0) {
-                    console.log(`📋 Colección '${nombreColeccion}' tiene ${instantaneaColeccion.size} documentos.`);
+                    // 2. Intento escaneando la colección
+                    const coleccionRef = collection(baseDatosFirestore, nombreColeccion);
+                    const instantaneaColeccion = await getDocs(coleccionRef);
 
-                    for (const documentoSnapshot of instantaneaColeccion.docs) {
-                        const docId = documentoSnapshot.id.trim();
-                        const datos = documentoSnapshot.data();
+                    if (instantaneaColeccion.size > 0) {
+                        console.log(`📋 Colección '${nombreColeccion}' tiene ${instantaneaColeccion.size} documentos.`);
 
-                        if (docId.toLowerCase() === idLimpio.toLowerCase() || docId === idLimpio) {
-                            console.log(`✅ Coincidencia encontrada con ID="${docId}":`, datos);
+                        for (const documentoSnapshot of instantaneaColeccion.docs) {
+                            const docId = documentoSnapshot.id.trim();
+                            const datos = documentoSnapshot.data();
 
-                            const nombreInvitado = datos.Nombre || datos.nombre || "INVITADO ESPECIAL";
-                            const numeroPases = datos.Pases !== undefined 
-                                ? Number(datos.Pases) 
-                                : (datos.pases !== undefined ? Number(datos.pases) : 1);
+                            if (docId.toLowerCase() === idLimpio.toLowerCase() || docId === idLimpio) {
+                                console.log(`✅ Coincidencia encontrada con ID="${docId}":`, datos);
 
-                            return {
-                                id: docId,
-                                nombre: String(nombreInvitado).toUpperCase(),
-                                pases: numeroPases,
-                                mensajePersonalizado: this.mensajeEstatico,
-                                valido: true
-                            };
+                                const nombreInvitado = datos.Nombre || datos.nombre || "INVITADO ESPECIAL";
+                                const numeroPases = datos.Pases !== undefined 
+                                    ? Number(datos.Pases) 
+                                    : (datos.pases !== undefined ? Number(datos.pases) : 1);
+
+                                return {
+                                    id: docId,
+                                    nombre: String(nombreInvitado).toUpperCase(),
+                                    pases: numeroPases,
+                                    mensajePersonalizado: this.mensajeEstatico,
+                                    valido: true
+                                };
+                            }
                         }
                     }
                 }
-            }
 
-            console.warn(`❌ El ID '${idLimpio}' no coincide con ningún documento en Firestore.`);
-            return null;
-        } catch (error) {
-            console.error("🚨 Error al consultar Firestore:", error);
-            return null;
-        }
+                console.warn(`❌ El ID '${idLimpio}' no coincide con ningún documento en Firestore.`);
+                return null;
+            } catch (error) {
+                console.error("🚨 Error al consultar Firestore:", error);
+                return null;
+            }
+        })();
+
+        return this.promesaDatos;
     }
 };

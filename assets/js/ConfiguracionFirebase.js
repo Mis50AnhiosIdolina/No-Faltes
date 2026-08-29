@@ -6,7 +6,7 @@
  */
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-app.js";
-import { getFirestore, doc, getDoc, getDocs, collection } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js";
+import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager, doc, getDoc, getDocs, collection } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js";
 
 // Configuración de Firebase del proyecto "Mis 50 Años Idolina"
 const configuracionFirebase = {
@@ -19,8 +19,12 @@ const configuracionFirebase = {
     measurementId: "G-VTX5BWPDJB"
 };
 
-// Inicialización de la aplicación y servicio Firestore
+// Inicialización de la aplicación y servicio Firestore con persistencia local
 const aplicacionFirebase = initializeApp(configuracionFirebase);
-const baseDatosFirestore = getFirestore(aplicacionFirebase);
+const baseDatosFirestore = initializeFirestore(aplicacionFirebase, {
+    localCache: persistentLocalCache({
+        tabManager: persistentMultipleTabManager()
+    })
+});
 
 export { aplicacionFirebase, baseDatosFirestore, doc, getDoc, getDocs, collection };
